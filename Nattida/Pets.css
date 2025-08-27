@@ -1,0 +1,144 @@
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background-color: #f7eccd;
+  font-size: clamp(16px, 2vw, 20px); /* responsive font */
+}
+
+/* ---------- เมนู ---------- */
+.menu {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: clamp(12px, 4vw, 24px);
+  padding: clamp(15px, 3vw, 30px) 0;
+}
+
+.menu-item {
+  background-color: #ffffff;
+  padding: clamp(8px, 2vw, 20px) clamp(16px, 4vw, 40px);
+  font-weight: bold;
+  font-size: clamp(14px, 2vw, 22px);
+  cursor: pointer;
+  border-radius: clamp(6px, 2vw, 12px);
+  text-decoration: none;
+  color: #333;
+  transition: all 0.4s ease;
+}
+
+.menu-item:hover {
+  transform: translateY(-5px) scale(1.05) rotate(-1deg);
+  box-shadow: 0 8px 18px rgba(0,0,0,0.2);
+  background: linear-gradient(135deg, #ffd9f0, #ffb6de);
+  color: #d63384;
+}
+
+/* ---------- หัวข้อกลาง ---------- */
+.center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: clamp(10px, 3vw, 30px);
+  margin-top: clamp(40px, 10vw, 80px);
+}
+
+.center h1 {
+  font-size: clamp(40px, 5vw, 48px);
+  font-weight: bold;
+  margin: clamp(15px, 2vw, 20px) 0;
+  opacity: 0;
+  transform: translateY(-30px);
+  animation: fadeSlideDown 0.8s ease-out forwards;
+  animation-delay: 0.2s;
+}
+
+.center p {
+  font-family: 'Great Vibes', cursive;
+  font-size: clamp(30px, 3vw, 36px); /* ปรับขนาดตามชอบ */
+  color: #555;
+  margin-top: 10px;
+}
+
+@keyframes fadeSlideDown {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ---------- ส่วนแมว ---------- */
+.cats {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: clamp(20px, 5vw, 60px);
+  flex-wrap: wrap;
+  margin-top: clamp(50px, 10vw, 80px);
+}
+
+.cat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+/* ปุ่มชื่อแมว (ขนาดปรับตามหน้าจอ) */
+.btn {
+  display: inline-block;
+  width: clamp(140px, 20vw, 200px);
+  height: clamp(50px, 6vw, 70px);
+  font-weight: bold;
+  font-size: clamp(16px, 2.5vw, 25px);
+  border: 4px solid black;
+  border-radius: 50px;
+  margin-bottom: clamp(10px, 2vw, 20px);
+  text-align: center;
+  line-height: clamp(50px, 6vw, 70px);
+  box-sizing: border-box;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.btn:hover {
+  transform: translateY(-5px) scale(1.05);
+  box-shadow: 0 8px 18px rgba(0,0,0,0.25);
+}
+
+.red { background: red; color: white; }
+.pink { background: pink; color: black; }
+
+/* รูปแมว ขนาดปรับตามหน้าจอ */
+.cat img {
+  width: clamp(150px, 20vw, 300px);
+  height: auto;
+  border-radius: 16px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+  animation: gentleBounce 3s ease-in-out infinite;
+  transition: transform 0.4s ease, box-shadow 0.4s ease, filter 0.4s ease;
+  cursor: pointer;
+}
+
+
+.cat img:hover {
+  transform: translateY(-10px) scale(1.1) rotateZ(3deg);
+  box-shadow: 0 16px 30px rgba(0,0,0,0.3);
+  filter: brightness(1.1) saturate(1.1);
+  animation-play-state: paused; /* หยุดเด้งตอน hover */
+}
+
+@keyframes floatIn {
+  to { opacity: 1; transform: translateY(0) rotateZ(0deg) scale(1); }
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 900px){
+  .cats { flex-direction: column; gap: clamp(20px, 8vw, 40px); }
+  .center h1 { text-align: center; }
+  .center p { text-align: center; }
+}
+@keyframes gentleBounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
